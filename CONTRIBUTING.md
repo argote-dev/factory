@@ -13,6 +13,32 @@ Thank you for considering a contribution to Factory.
 - Do not include generated build output, local configuration, credentials, or
   editor files.
 
+## Workflow
+
+Factory follows [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow):
+
+- `main` is always releasable. Every change starts from an up-to-date `main`
+  in a short-lived branch, covers one concern, and returns through a pull
+  request.
+- There are no `develop`, `release/*`, or long-lived candidate branches. A
+  release is a commit on `main` plus the package tags described in the
+  [publishing guide](docs/publishing.md).
+- Delete the branch once its pull request is merged.
+
+### Branch names
+
+Name branches `<type>/<issue>-<short-description>`:
+
+- `type` is the Conventional Commits type of the change: `feat`, `fix`,
+  `docs`, `chore`, `refactor`, `test`, `ci`, or `perf`.
+- `issue` is the related issue number. Omit it, with its hyphen, when there is
+  no issue.
+- `short-description` is two to five English words in kebab-case.
+
+Examples: `feat/49-observed-graph-diagnostics`, `fix/62-scope-dispose-order`,
+`docs/readme-quick-integration`. Branches created by Dependabot keep their
+generated `dependabot/*` names.
+
 ## Development setup
 
 Factory is a small monorepo containing the Flutter adapter, a standalone Dart
@@ -59,6 +85,7 @@ artifacts out of the repository; use issues, pull requests, or CI artifacts.
 ## Pull requests
 
 In the pull request description, explain the problem, the chosen approach, and
-how the change was verified. Link the related issue when one exists. By
-submitting a contribution, you agree that it may be distributed under the
-project's license.
+how the change was verified. Link the related issue when one exists. Write the
+title in English using the Conventional Commits format, for example
+`docs: define branch naming convention`. By submitting a contribution, you
+agree that it may be distributed under the project's license.

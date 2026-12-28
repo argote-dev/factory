@@ -3,6 +3,8 @@
 - Coordinate with the updated optional factory_generator 1.0.1 toolchain.
 - Preserve the public runtime API and Dart 3.3 minimum.
 - Retain Flutter 3.19 minimum and Provider compatibility.
+- Exclude the example's platform folders, test driver and metadata from the
+  package archive, reducing its compressed size from 307 KB to 43 KB.
 
 ## 1.0.0
 

@@ -12,3 +12,16 @@ pubspec_overrides.yaml
 **/doc/api/
 **/.flutter-plugins-dependencies
 **/ephemeral/
+
+# Local scratch space; never part of a package.
+wiki/
+
+# pub.dev only needs the example's Dart sources and README.
+example/android/
+example/ios/
+example/linux/
+example/macos/
+example/windows/
+example/web/
+example/test_driver/
+example/.metadata

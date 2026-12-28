@@ -1,7 +1,10 @@
 name: WebAssembly (informational)
 
 on:
+  # Branches reach main through pull requests (GitHub Flow); validating both
+  # the branch push and the pull request would run every job twice.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

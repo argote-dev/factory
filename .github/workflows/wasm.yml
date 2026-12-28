@@ -13,7 +13,9 @@ permissions:
 
 concurrency:
   group: wasm-${{ github.ref }}
-  cancel-in-progress: true
+  # Only pull requests drop superseded runs; every commit on main must finish
+  # its own run so it can be tagged (docs/support.md).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   example:

@@ -25,18 +25,34 @@ Factory follows [GitHub Flow](https://docs.github.com/en/get-started/using-githu
   [publishing guide](docs/publishing.md).
 - Delete the branch once its pull request is merged.
 
+### Issues
+
+Every change starts from an issue. Open one, or pick an existing one, before
+creating a branch. Describe the problem, the proposed change, and its
+acceptance criteria. Label the issue by the kind of change:
+
+| Change | Label |
+| --- | --- |
+| Bug fix (`fix`) | `bug` |
+| Feature, performance, refactor, or maintenance (`feat`, `perf`, `refactor`, `chore`, `ci`, `test`) | `enhancement` |
+| Documentation (`docs`) | `documentation` |
+| Dependency update | `dependencies` |
+
+Add `ready-for-agent` once the issue is fully specified. The pull request must
+link its issue with `Closes #<issue>`. Dependabot pull requests are the only
+exception.
+
 ### Branch names
 
 Name branches `<type>/<issue>-<short-description>`:
 
 - `type` is the Conventional Commits type of the change: `feat`, `fix`,
   `docs`, `chore`, `refactor`, `test`, `ci`, or `perf`.
-- `issue` is the related issue number. Omit it, with its hyphen, when there is
-  no issue.
+- `issue` is the number of the issue the branch resolves.
 - `short-description` is two to five English words in kebab-case.
 
 Examples: `feat/49-observed-graph-diagnostics`, `fix/62-scope-dispose-order`,
-`docs/readme-quick-integration`. Branches created by Dependabot keep their
+`docs/79-branch-naming`. Branches created by Dependabot keep their
 generated `dependabot/*` names.
 
 ## Development setup
@@ -85,7 +101,7 @@ artifacts out of the repository; use issues, pull requests, or CI artifacts.
 ## Pull requests
 
 In the pull request description, explain the problem, the chosen approach, and
-how the change was verified. Link the related issue when one exists. Write the
+how the change was verified. Link the issue with `Closes #<issue>`. Write the
 title in English using the Conventional Commits format, for example
 `docs: define branch naming convention`. By submitting a contribution, you
 agree that it may be distributed under the project's license.
